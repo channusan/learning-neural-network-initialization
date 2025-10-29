@@ -13,7 +13,7 @@
 ### Notes
 
 - This is a standalone Python program, so no separate test files are needed initially
-- Use `python nn_init.py --help` to run the program
+- Use `python3 nn_init.py --help` to run the program
 - All output files will be saved in the `outputs/` directory
 
 ## Tasks

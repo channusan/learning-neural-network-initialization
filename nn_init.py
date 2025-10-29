@@ -7,9 +7,9 @@ while training Neural Networks. It implements a three-layer neural network and
 compares zero initialization, random initialization, and He initialization methods.
 
 Usage:
-    python nn_init.py --init-method zero
-    python nn_init.py --all-methods
-    python nn_init.py --help
+    python3 nn_init.py --init-method zero
+    python3 nn_init.py --all-methods
+    python3 nn_init.py --help
 """
 
 import argparse
@@ -181,9 +181,9 @@ INITIALIZATION METHODS:
     he      - He initialization: weights scaled by sqrt(2/n)
 
 USAGE:
-    python nn_init.py --init-method METHOD [--learning-rate RATE]
-    python nn_init.py --all-methods [--learning-rate RATE]
-    python nn_init.py --help
+    python3 nn_init.py --init-method METHOD [--learning-rate RATE]
+    python3 nn_init.py --all-methods [--learning-rate RATE]
+    python3 nn_init.py --help
 
 OPTIONS:
     --init-method METHOD    Specify initialization method (zero, random, he)
@@ -193,16 +193,16 @@ OPTIONS:
 
 EXAMPLES:
     # Train with He initialization
-    python nn_init.py --init-method he
+    python3 nn_init.py --init-method he
     
     # Train with custom learning rate
-    python nn_init.py --init-method random --learning-rate 0.005
+    python3 nn_init.py --init-method random --learning-rate 0.005
     
     # Compare all methods
-    python nn_init.py --all-methods
+    python3 nn_init.py --all-methods
     
     # Compare all methods with custom learning rate
-    python nn_init.py --all-methods --learning-rate 0.02
+    python3 nn_init.py --all-methods --learning-rate 0.02
 
 OUTPUT:
     The program generates:

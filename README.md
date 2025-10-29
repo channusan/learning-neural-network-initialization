@@ -27,14 +27,14 @@ pip install -r requirements.txt
 
 Run with a specific initialization method:
 ```bash
-python nn_init.py --init-method zero
-python nn_init.py --init-method random
-python nn_init.py --init-method he
+python3 nn_init.py --init-method zero
+python3 nn_init.py --init-method random
+python3 nn_init.py --init-method he
 ```
 
 Run all initialization methods for comparison:
 ```bash
-python nn_init.py --all-methods
+python3 nn_init.py --all-methods
 ```
 
 ### Options
@@ -48,13 +48,13 @@ python nn_init.py --all-methods
 
 ```bash
 # Run with He initialization and custom learning rate
-python nn_init.py --init-method he --learning-rate 0.005
+python3 nn_init.py --init-method he --learning-rate 0.005
 
 # Compare all methods
-python nn_init.py --all-methods
+python3 nn_init.py --all-methods
 
 # Get help
-python nn_init.py --help
+python3 nn_init.py --help
 ```
 
 ## Output
