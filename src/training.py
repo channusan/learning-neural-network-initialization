@@ -32,7 +32,7 @@ def compute_cost(AL, Y):
     return float(np.squeeze(cost))
 
 
-def check_convergence(costs, window_size=100, tolerance=1e-6):
+def check_convergence(costs, window_size=100, tolerance=1e-4):
     """
     Check if the model has converged based on recent cost values.
     
@@ -50,14 +50,26 @@ def check_convergence(costs, window_size=100, tolerance=1e-6):
     # Get recent costs
     recent_costs = costs[-window_size:]
     
-    # Check if the variance is below tolerance
-    cost_variance = np.var(recent_costs)
+    # Check if the improvement in the last half of the window is minimal
+    mid_point = len(recent_costs) // 2
+    first_half = recent_costs[:mid_point]
+    second_half = recent_costs[mid_point:]
     
-    return cost_variance < tolerance
+    # Calculate average improvement
+    avg_first = np.mean(first_half)
+    avg_second = np.mean(second_half)
+    
+    # Check if the relative improvement is below tolerance
+    if avg_first == 0:
+        return False
+    
+    relative_improvement = abs(avg_first - avg_second) / avg_first
+    
+    return relative_improvement < tolerance
 
 
 def train_model(nn, X_train, Y_train, learning_rate=0.01, num_iterations=15000, 
-                print_cost=True, convergence_window=100, convergence_tolerance=1e-6):
+                print_cost=True, convergence_window=500, convergence_tolerance=1e-4):
     """
     Train the neural network model.
     
