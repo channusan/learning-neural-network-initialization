@@ -60,8 +60,8 @@ python3 nn_init.py --help
 ## Output
 
 The program generates:
-- Cost vs iteration plots saved to `outputs/cost_comparison.png`
-- Decision boundary plots saved to `outputs/decision_boundary_[method].png`
+- Cost vs iteration plots (displayed on screen and saved to `outputs/cost_comparison.png`)
+- Decision boundary plots (displayed on screen and saved to `outputs/decision_boundary_[method].png`)
 - Console output with cost every 1000 iterations
 - Final results summary with accuracies and convergence information
 

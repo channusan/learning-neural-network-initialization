@@ -93,7 +93,7 @@ def run_single_method(init_method, learning_rate, num_iterations):
     from visualization import plot_decision_boundary
     plot_decision_boundary(nn, X_test, Y_test, init_method, 
                           f'outputs/decision_boundary_{init_method}_init.png', 
-                          show_plot=False)
+                          show_plot=True)
     
     print(f"\nVisualization saved to outputs/decision_boundary_{init_method}_init.png")
 
@@ -125,13 +125,13 @@ def run_all_methods(learning_rate, num_iterations):
     os.makedirs('outputs', exist_ok=True)
     
     # Plot cost curves
-    plot_cost_curves(results, 'outputs/cost_comparison.png', show_plot=False)
+    plot_cost_curves(results, 'outputs/cost_comparison.png', show_plot=True)
     
     # Plot decision boundaries
-    plot_all_decision_boundaries(results, X_test, Y_test, 'outputs', show_plot=False)
+    plot_all_decision_boundaries(results, X_test, Y_test, 'outputs', show_plot=True)
     
     # Create summary plot
-    create_summary_plot(results, X_test, Y_test, 'outputs', show_plot=False)
+    create_summary_plot(results, X_test, Y_test, 'outputs', show_plot=True)
     
     print(f"\nAll visualizations saved to outputs/ directory")
 
@@ -203,8 +203,8 @@ EXAMPLES:
 
 OUTPUT:
     The program generates:
-    - Cost vs iteration plots
-    - Decision boundary visualizations
+    - Cost vs iteration plots (displayed on screen and saved to files)
+    - Decision boundary visualizations (displayed on screen and saved to files)
     - Training progress output
     - Final results summary
 
