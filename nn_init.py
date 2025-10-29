@@ -37,19 +37,17 @@ def load_dataset():
     # Generate make_circles dataset
     X, Y = make_circles(n_samples=500, noise=0.1, random_state=42)
     
-    # Reshape Y to be (1, m) for neural network compatibility
-    Y = Y.reshape(1, -1)
-    
     # Split into train and test sets (400 train, 100 test)
+    # X has shape (500, 2), Y has shape (500,)
     X_train, X_test, Y_train, Y_test = train_test_split(
-        X.T, Y.T, test_size=100, random_state=42, stratify=Y.T
+        X, Y, test_size=100, random_state=42, stratify=Y
     )
     
-    # Transpose back to (n_features, m_samples) format
+    # Transpose to (n_features, m_samples) format for neural network
     X_train = X_train.T
     X_test = X_test.T
-    Y_train = Y_train.T
-    Y_test = Y_test.T
+    Y_train = Y_train.reshape(1, -1)
+    Y_test = Y_test.reshape(1, -1)
     
     print(f"Dataset loaded:")
     print(f"  Training set: {X_train.shape[1]} samples")

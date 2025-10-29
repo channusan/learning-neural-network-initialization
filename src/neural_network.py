@@ -18,7 +18,7 @@ class NeuralNetwork:
     - Layer 3: 1 neuron (LINEAR -> SIGMOID)
     """
     
-    def __init__(self, layer_sizes=(10, 5, 1), init_method='he', random_seed=42):
+    def __init__(self, layer_sizes=(2, 10, 5, 1), init_method='he', random_seed=42):
         """
         Initialize the neural network.
         

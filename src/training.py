@@ -6,6 +6,7 @@ convergence detection, and early stopping.
 """
 
 import numpy as np
+from neural_network import NeuralNetwork
 
 
 def compute_cost(AL, Y):
