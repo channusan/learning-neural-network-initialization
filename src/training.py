@@ -113,13 +113,13 @@ def train_model(nn, X_train, Y_train, learning_rate=0.01, num_iterations=15000,
         if print_cost and i % 1000 == 0:
             print(f"Iteration {i:5d}: Cost = {cost:.6f}")
         
-        # Check for convergence
-        if i >= convergence_window:
-            if check_convergence(costs, convergence_window, convergence_tolerance):
-                converged = True
-                final_iteration = i + 1
-                print(f"\nConverged at iteration {final_iteration}")
-                break
+        # Check for convergence (disabled for now to allow full training)
+        # if i >= convergence_window:
+        #     if check_convergence(costs, convergence_window, convergence_tolerance):
+        #         converged = True
+        #         final_iteration = i + 1
+        #         print(f"\nConverged at iteration {final_iteration}")
+        #         break
     
     # Print final cost
     if not converged:

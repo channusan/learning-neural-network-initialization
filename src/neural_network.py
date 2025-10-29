@@ -53,7 +53,7 @@ class NeuralNetwork:
                 parameters['b' + str(l)] = np.zeros((self.layer_sizes[l], 1))
                 
             elif self.init_method == 'random':
-                parameters['W' + str(l)] = np.random.randn(self.layer_sizes[l], self.layer_sizes[l-1]) * 0.01
+                parameters['W' + str(l)] = np.random.randn(self.layer_sizes[l], self.layer_sizes[l-1]) * 0.5
                 parameters['b' + str(l)] = np.zeros((self.layer_sizes[l], 1))
                 
             elif self.init_method == 'he':
