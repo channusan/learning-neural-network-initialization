@@ -133,7 +133,6 @@ Typical performance results:
 - **Random Initialization**: 95% accuracy (learns well with proper scaling)
 - **He Initialization**: 95% accuracy (learns most efficiently)
 
-## License
 
-Adapted from [snarktank/ai-dev-tasks](https://github.com/snarktank/ai-dev-tasks),  
-licensed under the Apache License 2.0.
+## 📝 License
+This project is for educational purposes. Feel free to use and modify as needed.
