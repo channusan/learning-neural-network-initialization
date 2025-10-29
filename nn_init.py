@@ -34,27 +34,26 @@ def load_dataset():
     Returns:
         tuple: (X_train, Y_train, X_test, Y_test)
     """
-    # Generate make_circles dataset
-    X, Y = make_circles(n_samples=500, noise=0.1, random_state=42)
+    # Generate training dataset
+    np.random.seed(1)
+    train_X, train_Y = make_circles(n_samples=300, noise=0.05)
     
-    # Split into train and test sets (400 train, 100 test)
-    # X has shape (500, 2), Y has shape (500,)
-    X_train, X_test, Y_train, Y_test = train_test_split(
-        X, Y, test_size=100, random_state=42, stratify=Y
-    )
+    # Generate test dataset
+    np.random.seed(2)
+    test_X, test_Y = make_circles(n_samples=100, noise=0.05)
     
     # Transpose to (n_features, m_samples) format for neural network
-    X_train = X_train.T
-    X_test = X_test.T
-    Y_train = Y_train.reshape(1, -1)
-    Y_test = Y_test.reshape(1, -1)
+    train_X = train_X.T
+    train_Y = train_Y.reshape((1, train_Y.shape[0]))
+    test_X = test_X.T
+    test_Y = test_Y.reshape((1, test_Y.shape[0]))
     
     print(f"Dataset loaded:")
-    print(f"  Training set: {X_train.shape[1]} samples")
-    print(f"  Test set: {X_test.shape[1]} samples")
-    print(f"  Features: {X_train.shape[0]}")
+    print(f"  Training set: {train_X.shape[1]} samples")
+    print(f"  Test set: {test_X.shape[1]} samples")
+    print(f"  Features: {train_X.shape[0]}")
     
-    return X_train, Y_train, X_test, Y_test
+    return train_X, train_Y, test_X, test_Y
 
 
 def run_single_method(init_method, learning_rate, num_iterations):
@@ -171,7 +170,7 @@ NETWORK ARCHITECTURE:
     - Layer 3: 1 neuron (LINEAR -> SIGMOID)
 
 DATASET:
-    Uses sklearn make_circles dataset with 400 training samples and 100 test samples.
+    Uses sklearn make_circles dataset with 300 training samples and 100 test samples.
 
 INITIALIZATION METHODS:
     zero    - All weights initialized to 0

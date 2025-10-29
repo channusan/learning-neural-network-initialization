@@ -8,7 +8,7 @@ This program demonstrates the behavior of different parameter initialization met
 
 - Three-layer neural network: LINEAR->RELU->LINEAR->RELU->LINEAR->SIGMOID
 - Three initialization methods: zero, random, and He initialization
-- Training on sklearn make_circles dataset (400 train, 100 test samples)
+- Training on sklearn make_circles dataset (300 train, 100 test samples)
 - Cost monitoring every 1000 iterations
 - Early stopping with convergence detection
 - Visualization of cost curves and decision boundaries
